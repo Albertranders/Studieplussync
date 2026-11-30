@@ -21,17 +21,13 @@ export async function onRequestPost({ request, env }) {
   const details = clean(data.details, 5000);
   const code = clean(data.code, 8);
   const browser = clean(data.browser, 300);
-  const email = clean(data.email, 254);
   const consent = data.consent === "yes";
 
-  if (!title || !details || !email) {
-    return json({ error: "Udfyld overskrift, e-mailadresse og fejlbeskrivelse." }, 400);
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return json({ error: "Indtast en gyldig e-mailadresse." }, 400);
+  if (!title || !details) {
+    return json({ error: "Udfyld overskrift og fejlbeskrivelse." }, 400);
   }
   if (!consent) {
-    return json({ error: "Du skal give tilladelse til at blive kontaktet om fejlrapporten." }, 400);
+    return json({ error: "Du skal erkende, at fejlrapporten bliver offentligt tilgængelig." }, 400);
   }
   if (title.length < 5 || details.length < 15) {
     return json({ error: "Beskriv problemet lidt mere detaljeret." }, 400);
@@ -42,10 +38,8 @@ export async function onRequestPost({ request, env }) {
     details,
     code ? `## Fejlkode\n${code}` : "",
     browser ? `## Browser\n${browser}` : "",
-    "## Kontakt",
-    email,
     "---",
-    "_Oprettet via StudieSyncs hjemmeside. E-mailadressen er synlig offentligt i dette issue. Fjern andre private oplysninger fra rapporten._"
+    "_Oprettet via StudieSyncs hjemmeside. Afsenderen har erkendt, at rapporten er offentligt tilgængelig._"
   ].filter(Boolean).join("\n\n");
 
   const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/issues`, {
@@ -71,7 +65,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const issue = await response.json();
-  return json({ ok: true, number: issue.number });
+  return json({ ok: true, number: issue.number, url: issue.html_url });
 }
 
 function clean(value, max) {

@@ -35,6 +35,10 @@ StudieSyncs brug og overførsel af oplysninger modtaget fra Googles API'er til e
 
 StudieSync er et uafhængigt projekt og er ikke udviklet af, tilknyttet eller godkendt af Studie+ eller Uddata+.
 
+## Fejlrapporter
+
+Sender du en fejlrapport via formularen på hjemmesiden, bliver overskrift, beskrivelse, evt. fejlkode og browseroplysninger oprettet som et offentligt issue på https://github.com/Albertranders/Studieplussync/issues. Du skal erkende dette, før rapporten sendes. Formularen spørger ikke om e-mailadresse.
+
 ## Kontakt
 
 Spørgsmål kan stilles som et issue på https://github.com/Albertranders/Studieplussync/issues

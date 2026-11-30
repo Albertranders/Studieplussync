@@ -4,6 +4,9 @@ Vigtige ændringer i StudieSync. Nyeste version står øverst.
 
 ## Ikke udgivet
 
+### Ændret (hjemmeside)
+- Fejlrapportformularen på hjemmesiden spørger ikke længere om e-mailadresse. Afkrydsningsfeltet er ændret til, at man erkender, at rapporten bliver offentligt tilgængelig på https://github.com/Albertranders/Studieplussync/issues. API'et `functions/api/issues.js` kræver samme erkendelse og returnerer et link til det oprettede issue, som vises efter afsendelse. Privatlivspolitik (`website/privatliv.html`, `PRIVACY.md`), forside og ændringslog er opdateret, så de matcher formularen og de nyeste funktioner (påmindelser og notifikationer).
+
 ### Ændret (fejlbeskeder)
 - Fejlbeskeder beskriver nu, hvad du selv kan gøre, i stedet for at bede dig kontakte udvikleren. Løser det ikke problemet, vises et link, der opretter et GitHub-issue med fejlkode, teknisk tekst og version udfyldt. `developerContact` i `config.js` er erstattet af `issuesUrl`.
 
