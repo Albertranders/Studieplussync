@@ -242,8 +242,9 @@
         // "Bogus" afvises udtrykkeligt
         case "dk.uddata.model.skema.Bogus":throw new StudySyncError("E403", "Ukendt GWT-datatype: "+name);
         // Typer vi ikke bruger indholdet af (fravær, årsager m.m.): felterne læses bare for at springe dem over
+        // Fraværsårsag. Studie+ tilføjede i december 2026 et talfelt før status (7 felter i stedet for 6).
         case "dk.uddata.model.skema.Aarstyp":
-          readObject();readObject();pop();readObject();readString();readObject();return {};
+          readObject();readObject();pop();readObject();readString();pop();readObject();return {};
         case "dk.uddata.model.skema.Frareg":pop();pop();pop();readObject();return {};
         case "dk.uddata.model.skema.Frava":
           readObject();pop();readObject();readObject();readString();readString();readObject();readObject();readObject();readString();return {};
