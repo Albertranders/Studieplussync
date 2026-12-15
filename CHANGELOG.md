@@ -4,6 +4,9 @@ Vigtige ændringer i StudieSync. Nyeste version står øverst.
 
 ## Ikke udgivet
 
+### Rettet (skema)
+- Fejl E403 "Ukendt GWT-datatype: Køreprøve": når Studie+ sendte en tekst med "/" i (fx en aktivitet som "Køreprøve/…"), kunne en talværdi i skemaet blive læst som et typenavn, og synkroniseringen stoppede. Kun ægte GWT-typenavne (`pakke.Klasse/123456`) behandles nu som typer. Ægte ukendte typer stopper stadig synkroniseringen. Ny test i `tests/gwt.test.js`.
+
 ### Ændret (hjemmeside)
 - Fejlrapportformularen på hjemmesiden spørger ikke længere om e-mailadresse. Afkrydsningsfeltet er ændret til, at man erkender, at rapporten bliver offentligt tilgængelig på https://github.com/Albertranders/Studieplussync/issues. API'et `functions/api/issues.js` kræver samme erkendelse og returnerer et link til det oprettede issue, som vises efter afsendelse. Privatlivspolitik (`website/privatliv.html`, `PRIVACY.md`), forside og ændringslog er opdateret, så de matcher formularen og de nyeste funktioner (påmindelser og notifikationer).
 

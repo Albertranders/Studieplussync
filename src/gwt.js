@@ -15,6 +15,8 @@
   const DISCOVERY_KEY = "gwtDiscovery";
   const DISCOVERY_TTL_MS = 12 * 60 * 60 * 1000; // højst 12 timer, selv hvis ingen fejl opdages
   const HEX32 = /^[A-F0-9]{32}$/;
+  // GWT-typesignatur: Java-klassenavn efterfulgt af "/" og en numerisk hash.
+  const TYPE_SIGNATURE = /^[\w$.]+\/\d+$/;
 
   // Læser en gemt, gyldig opdagelse for denne adresse. Alt uventet behandles som "ingen cache".
   const discoveryKey = module => module === MODULE ? DISCOVERY_KEY : `${DISCOVERY_KEY}:${module}`;
@@ -153,8 +155,10 @@
       if (!Number.isInteger(n)) throw new StudySyncError("E402", "Ugyldig objektreference i GWT-data.");
       if (n<0) { const value=objects[-(n+1)]; if(value===undefined) throw new StudySyncError("E402", "Ugyldig GWT-objektreference."); return value; }
       if (n===0) return null;
+      // Kun ægte GWT-typenavne ("pakke.Klasse/123456") er objekter. Almindelig tekst med "/" i
+      // (fx en aktivitet som "Køreprøve/teori") betyder, at tallet er en talværdi, ikke en type.
       const marker=strings[n-1];
-      if(typeof marker!=="string"||!marker.includes("/")) return n;
+      if(typeof marker!=="string"||!TYPE_SIGNATURE.test(marker)) return n;
       const name=marker.slice(0,marker.lastIndexOf("/"));
       const objectIndex=objects.length;
       objects.push(null);
@@ -414,5 +418,5 @@
   }
 
   // Gør funktionerne tilgængelige for content.js
-  window.StudySyncGwt = { fetchSchedule, fetchAssignments };
+  window.StudySyncGwt = { fetchSchedule, fetchAssignments, parseScheduleData };
 })();
